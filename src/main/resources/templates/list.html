@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista osób</title>
+</head>
+<body>
+<h1>Lista osób</h1>
+
+<table border="1">
+    <tr>
+        <th>Imię</th>
+        <th>Nazwisko</th>
+        <th>Akcje</th>
+    </tr>
+
+    <tr th:each="p, iter : ${people}">
+        <td th:text="${p.firstName}"></td>
+        <td th:text="${p.familyName}"></td>
+        <td>
+            <a th:href="@{'/persons/edit/' + ${iter.index}}">Edytuj</a> |
+            <a th:href="@{'/persons/remove/' + ${iter.index}}">Usuń</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a href="/persons/add">Dodaj nową osobę</a>
+</body>
+</html>

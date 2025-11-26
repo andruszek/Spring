@@ -1,0 +1,47 @@
+### Wyświetl listę
+GET http://localhost:50920/api/persons
+
+
+### Wyświetl osobę (poprawne)
+GET http://localhost:50920/api/persons/0
+
+
+### Wyświetl osobę (błąd)
+GET http://localhost:50920/api/persons/99
+
+
+### Dodaj osobę
+POST http://localhost:50920/api/persons
+Content-Type: application/json
+
+{
+  "firstName": "Adam",
+  "familyName": "Adamski"
+}
+
+### Edytuj osobę (poprawne)
+PUT http://localhost:50920/api/persons/0
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "familyName": "Janecki"
+}
+
+### Edytuj osobę (błąd)
+PUT http://localhost:50920/api/persons/44
+Content-Type: application/json
+
+{
+  "firstName": "Jan",
+  "familyName": "Janecki"
+}
+
+
+
+### Usuń osobę (poprawne)
+DELETE http://localhost:50920/api/persons/0
+
+
+### Usuń osobę (błąd)
+DELETE http://localhost:50920/api/persons/88

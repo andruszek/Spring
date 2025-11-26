@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuń osobę</title>
+</head>
+<body>
+
+<h1>Usuwanie osoby</h1>
+
+<p>Czy na pewno chcesz usunąć tę osobę?</p>
+
+<p><b>Imię:</b> <span th:text="${person.firstName}"></span></p>
+<p><b>Nazwisko:</b> <span th:text="${person.familyName}"></span></p>
+
+<form action="#" method="post">
+    <button type="submit">Usuń</button>
+</form>
+
+<br>
+<a href="/persons">Anuluj</a>
+
+</body>
+</html>
