@@ -1,47 +1,114 @@
-### Wyświetl listę
-GET http://localhost:50920/api/persons
+#LOCATION
+### Pobieranie lokalizacji
+GET http://localhost:8080/api/location?page=0&size=5
 
+### Lokalizacja po ID
+GET http://localhost:8080/api/location/5
 
-### Wyświetl osobę (poprawne)
-GET http://localhost:50920/api/persons/0
+### Lokalizacja wedlug kraju
+GET http://localhost:8080/api/location/search/findByCountry?country=Polska&page=0&size=10
 
+## DODAWANIE
 
-### Wyświetl osobę (błąd)
-GET http://localhost:50920/api/persons/99
-
-
-### Dodaj osobę
-POST http://localhost:50920/api/persons
+###Nowa lokalizajca
+POST http://localhost:8080/api/location
 Content-Type: application/json
 
 {
-  "firstName": "Adam",
-  "familyName": "Adamski"
+  "name": "Warszawa",
+  "country": "Polska"
 }
-
-### Edytuj osobę (poprawne)
-PUT http://localhost:50920/api/persons/0
+###
+POST http://localhost:8080/api/location
 Content-Type: application/json
 
 {
-  "firstName": "Jan",
-  "familyName": "Janecki"
+"name": "Berlin",
+"country": "Niemcy"
 }
 
-### Edytuj osobę (błąd)
-PUT http://localhost:50920/api/persons/44
+###
+POST http://localhost:8080/api/location
 Content-Type: application/json
 
 {
-  "firstName": "Jan",
-  "familyName": "Janecki"
+  "name": "Szczecin",
+  "country": "Polska"
 }
 
 
+###PUT
+PUT http://localhost:8080/api/location/3
+Content-Type: application/json
 
-### Usuń osobę (poprawne)
-DELETE http://localhost:50920/api/persons/0
+{
+  "name": "Warszawaaa",
+  "country": "Polska"
+}
+
+###Patch
+PATCH http://localhost:8080/api/location/3
+Content-Type: application/json-patch+json
+
+[
+  { "op": "replace", "path": "/country", "value": "Niemcy" }
+]
+
+###Delete
+DELETE http://localhost:8080/api/location/3
+
+#Weather
+
+###Post
+POST http://localhost:8080/api/weather
+Content-Type: application/json
+
+{
+  "date": "2025-12-02",
+  "temperature": 5,
+  "humidity": 54,
+  "pressure": 1015,
+  "wind": 3,
+  "location": {
+    "id": 2,
+    "name": "Berlin",
+    "country": "Niemcy"
+  }
+}
+
+### GET
+GET http://localhost:8080/api/location/2/weatherData
+
+###
+GET http://localhost:8080/api/weather/search/findByDateOrLocation?date=2025-12-01&location=
+    http://localhost:8080/api/location/2&page=0&size=10
+
+### PUT
+PUT http://localhost:8080/api/weather/2
+Content-Type: application/json
+
+{
+  "date": "2025-12-04",
+  "temperature": 15,
+  "humidity": 0,
+  "pressure": 1012,
+  "wind": 0,
+  "location": {
+    "id": 2,
+    "name": "Berlin",
+    "country": "Niemcy"
+  }
+}
 
 
-### Usuń osobę (błąd)
-DELETE http://localhost:50920/api/persons/88
+###PATCH
+PATCH http://localhost:8080/api/weather/2
+Content-Type: application/json-patch+json
+
+[
+  { "op": "replace", "path": "/humidity", "value": 19 },
+  { "op": "replace", "path": "/wind", "value": 5 }
+]
+
+###DELETE
+DELETE http://localhost:8080/api/weather/2
